@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AnalystHub – Credit Analyst Desk</title>
+<style>
+:root{--bg:#f8f9fb;--card:#fff;--ink:#0f1623;--mut:#6b7385;--line:#e4e7ee;--pri:#165dff;--pri2:#e6eeff;--ok:#0b7a5a;--bad:#c62828;--c1:#1a3fa0;--c2:#5b1fb5;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#10131a;--card:#181c26;--ink:#eef1f7;--mut:#99a2b5;--line:#2a3040;--pri:#4f86ff;--pri2:#1d2a4a;--ok:#3ccf9f;--bad:#ff7b7b;--c1:#7fa6ff;--c2:#b794f6;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+a{color:inherit;text-decoration:none}
+header{background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:64px;position:sticky;top:0;z-index:5}
+.logo{font-weight:700;font-size:17px;color:var(--pri)}
+nav{display:flex;gap:26px;overflow-x:auto}nav a{color:var(--mut);font-size:14px;white-space:nowrap;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover{color:var(--ink)}nav a.on{color:var(--pri);border-color:var(--pri)}
+.av{position:relative}.av>button{border:0;background:var(--pri2);color:var(--pri);font-weight:700;width:34px;height:34px;border-radius:50%;cursor:pointer}
+.menu{position:absolute;right:0;top:42px;background:var(--card);border:1px solid var(--line);border-radius:10px;min-width:190px;padding:6px;display:none;box-shadow:0 8px 24px #0002}
+.menu.open{display:block}.menu button,.menu a{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 12px;border-radius:6px;color:var(--ink);cursor:pointer;font:inherit}.menu button:hover,.menu a:hover{background:var(--pri2)}
+main{max-width:1240px;margin:0 auto;padding:36px 24px 60px;min-height:calc(100vh - 130px)}
+footer{border-top:1px solid var(--line);background:var(--card);text-align:center;color:var(--mut);padding:20px;font-size:13px}
+.crumb{color:var(--mut);font-size:14px;margin-bottom:22px}.crumb a:hover{color:var(--pri)}.crumb b{color:var(--ink);font-weight:400}
+h1{font-size:30px;margin:0 0 4px}h2{font-size:17px;margin:0}.sub{color:var(--mut);margin:0 0 22px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tab,.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 20px;border-radius:8px;font:inherit;font-size:14px;cursor:pointer}
+.tab.on,.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}.btn.sm{padding:6px 14px;font-size:13px;white-space:nowrap}.btn.del{color:var(--bad)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+a.card:hover{border-color:var(--pri)}.card b{font-size:17px;display:block}.card small{color:var(--mut)}.arr{color:var(--mut);font-size:22px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.panel>.hd{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.panel>.bd{padding:20px 24px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:1fr}header{padding:0 12px}nav{gap:16px}.logo{display:none}}
+label{display:block;font-size:14px;margin:0 0 5px}label i{color:var(--bad);font-style:normal}
+input,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
+.f{margin-bottom:16px}.hint{font-size:12px;color:var(--mut);margin-top:4px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 24px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:500;font-size:13px}td.r,th.r{text-align:right}
+tr:last-child td{border-bottom:0}.setup td{padding:10px 24px}.setup td:first-child{width:52%}
+.m{margin-bottom:16px}.big{font-size:30px;font-weight:700;margin:2px 0}.m:nth-child(1) .big{color:var(--c1)}.m:nth-child(2) .big{color:var(--c2)}.m:nth-child(3) .big{color:var(--ok)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:14px}.muted{color:var(--mut);font-size:13px}
+.det{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;display:none;font-size:14px}.det.open{display:block}.det div{display:flex;justify-content:space-between;padding:3px 0}
+.mr{display:none}.mr.open{display:table-row}.mr td{background:var(--bg)}.dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:10px}.dg small{display:block;color:var(--mut)}
+.empty{text-align:center;color:var(--mut);padding:36px 12px}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.links>div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:15px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.links a,.links span.n{flex:1;cursor:pointer}.links a:hover{color:var(--pri)}.nolink{color:var(--mut)}
+.ic{background:none;border:0;color:var(--mut);cursor:pointer;font-size:14px;padding:2px 6px}.ic:hover{color:var(--pri)}
+.doc{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.doc .no{background:var(--bg);color:var(--mut);width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:600}.dl:hover{color:var(--pri);text-decoration:underline}.doc .t{flex:1;min-width:0;overflow-wrap:anywhere}.doc{flex-wrap:wrap}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:24px;width:min(440px,92vw)}dialog::backdrop{background:#0008}
+.act{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+.bar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}.bar input{max-width:300px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;font-size:14px;z-index:20}
+@media print{header,footer,.tabs,.noprint,#left,.crumb,h1,.sub{display:none!important}.two{display:block}main{padding:0}.panel{border:0}body{background:#fff;color:#000}.pt{display:block!important}}
+.pt{display:none;margin-bottom:12px}
+</style></head><body>
+<header><a class="logo" href="#/">AnalystHub</a><nav id="nav"></nav>
+<div class="av"><button id="avb" aria-label="Account menu">FA</button>
+<div class="menu" id="menu"><a href="#/settings">Calculation settings</a><button data-a="exp">Export backup</button><button data-a="imp">Import backup</button><button data-a="reset">Reset all data</button></div></div></header>
+<main id="app"></main>
+<footer>© 2026 AnalystHub · Personal use</footer>
+<dialog id="dlg"></dialog><input type="file" id="file" accept=".json" hidden>
+<script>
+const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today=()=>new Date().toLocaleDateString('en-US');
+const bdt=n=>'BDT '+(+n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const iso=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const fmtD=x=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(x),d=m?new Date(+m[1],m[2]-1,+m[3]):new Date(x);return isNaN(d)?'':d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};
+const tk=n=>'Tk '+Math.round(n).toLocaleString('en-IN'),nm=n=>(+n).toLocaleString('en-IN',{maximumFractionDigits:1});
+const MSEED={Shapeformer:[['1616 IL 1','Japan']],Heidelberg:[['1616 IL 1','Japan']]};
+const mkM=n=>(MSEED[n]||[]).map(([a,b])=>({name:a,country:b,price:0,upd:'',notes:''}));
+const brands=(a,d)=>a.map(n=>({name:n,since:d,items:mkM(n)}));
+const CFG={tariff:[10,'Average electricity tariff (Tk per kWh)'],paddyHusk:[15,'Rice: paddy milled per kWh, husk-fired boiler (kg)'],paddyNoHusk:[12,'Rice: paddy milled per kWh, other boiler (kg)'],yieldAtap:[.66,'Rice yield – Atap (raw), fraction'],yieldSheddo:[.68,'Rice yield – Sheddo (parboiled), fraction'],brokenShare:[.08,'Broken rice share of output, fraction'],ricePrice:[58,'Default rice price (Tk/kg)'],brokenPrice:[36,'Default broken rice price (Tk/kg)'],chatalDays:[280,'Chatal operating days per year'],wheatKwh:[10,'Flour: wheat milled per kWh (kg)'],attaPrice:[45,'Default atta price (Tk/kg)'],flourPrice:[58,'Default flour price (Tk/kg)'],branPrice:[35,'Default wheat bran price (Tk/kg)'],huskPrice:[25,'Default wheat husk price (Tk/kg)'],seedKwh:[8,'Oil: seed crushed per kWh (kg)'],oilYield:[.33,'Oil yield, fraction of seed'],cakeYield:[.62,'Cake yield, fraction of seed'],oilKgL:[.92,'Oil density (kg per litre)'],oilPrice:[190,'Default oil price (Tk/litre)'],cakePrice:[45,'Default cake price (Tk/kg)']};
+const SEEDV={"TATA": [["LPS-4018 TC Prime Mover", 3850000, "2026-07-30"], ["LPT-1212/42- (4×2)", 2850000, "2026-07-31"], ["LPT-1212/48 MAX", 2970000, "2026-07-30"], ["LPT-1615-48 TC", 3200000, "2026-07-31"], ["LPT-3118/56 LX", 4750000, "2026-07-30"], ["LPT-3118 LX", 4750000, "2026-07-30"], ["Signa-2518", 3800000, "2026-07-31"], ["Tata Ace", 1000000, "2026-07-30"], ["TATA LPT 1109/36 POWER STEERING", 2725000, "2026-07-30"], ["TATA LPT 1109/42 GRAND", 2750000, "2026-07-30"]], "ISUZU": [["ISUZU NMR55U-HH5AYN", 3400000, "2026-10-14"], ["ISUZU NQR71K", 3800000, "2026-10-14"]], "Eicher": [["Eicher PRO 1112XP", 2750000, "2026-07-30"], ["Eicher PRO 1114XP", 2950000, "2026-07-30"], ["Eicher PRO 20.16", 3000000, "2026-07-30"], ["Eicher Pro 3015", 3400000, "2026-07-30"], ["Eicher PRO 5016", 3940000, "2026-07-30"], ["Eicher Pro 5025", 4450000, "2026-07-30"], ["Eicher Pro5025H", 3750000, "2026-07-30"], ["Eicher Pro 5040", 3200000, "2026-07-30"], ["Eicher TERRA 25H", 3800000, "2026-07-30"], ["Eicher VE 40.40", 4200000, "2026-07-30"]], "Ashok Leyland": [["1616IL-1 H-20F", 3300000, "2026-07-30"], ["1616IL-2-24F", 3350000, "2026-07-30"], ["Ecomet 1214-s/c -20F", 2950000, "2026-08-31"], ["Ecomet 1214-s/c -24F", 3100000, "2026-08-31"], ["Partner 1.5", 2400000, "2026-07-30"], ["Prime Mover", 3800000, "2026-07-30"], ["TAURUS-2518", 4700000, "2026-07-31"], ["TJ 1012", 2750000, "2026-07-30"], ["Triper 2518", 5200000, "2026-07-30"], ["TS Junior 1212", 2750000, "2026-07-30"], ["Tusker Junior 1214XL (WB 5550 MM S/C)", 3500000, "2026-10-28"], ["U-2518", 4700000, "2026-07-30"], ["U-3118 IL (8×2)", 5575000, "2026-07-30"], ["U-3718 (10×2)", 6200000, "2026-07-30"]]};
+const mkI=n=>(SEEDV[n]||[]).map(([a,b,c])=>({name:a,spec:'',price:b,upd:c}));
+const DSEED={'ESDD Toolkit':'files/feb022025sfdl01e_esddchecklist.xlsm','Consolidated Excel Appraisal Template':'files/template_consolidated_appraisal.xlsm','ESDD Eligibility Calculator':'files/ESDD_ECC_Calculator_final.xlsm',
+'Environmental Conservation Rules 2023':'files/2023_ECR.pdf','Environmental Conservation Act 1995':'files/Bangladesh_Environmental_Conservation_Act_1995.pdf','ESRM 2022':'files/ESRM_2022.pdf','Environmental Conservation Rules 1997':'files/ecr.pdf','Products List that required BSTI Certificate':'files/bsti_products_list.pdf'};
+const SEED={'Drug License Verification':'https://www.dgdagov.info/index.php/pharmacies/allopathic-retail-pharmacy',
+'Pesticide License Verification':'https://ppw.krishi.gov.bd/',
+'Online Challan Verification':'https://challanverification.finance.gov.bd/echalan/',
+'ECC':'https://ecc.doe.gov.bd/certificate_verification/',
+'ECC (Beta)':'https://ecc-beta.doe.gov.bd/certificate-verification',
+'IRC & ERC':'https://olm.ccie.gov.bd/search/certificate',
+'BSTI':'https://bstiqrcode.gov.bd/certificate-verification',
+'TIN Certificate':'https://etaxnbr.gov.bd/#/submission-verification',
+'E-Return':'https://etaxnbr.gov.bd/#/submission-verification',
+'Bajus Membership':'https://www.bajus.org/memberinfo/general-member/Dhaka',
+'Boiler License':'https://eservices.boiler.gov.bd/public/boilers/status',
+'DESCO Prepaid Meter':'https://prepaid.desco.org.bd/#/customer-login',
+'NESCO Prepaid Meter':'https://prepaid.nesco.gov.bd/login.php',
+'Bond License':'https://www.cbc.gov.bd/active-bond-license-list/5',
+'Fisheries & Livestock certificate':'https://eservices.mofl.gov.bd/verify-certificate',
+'BRTA Link':'https://bsp.brta.gov.bd/login',
+'Fertilizer License':'https://docs.google.com/spreadsheets/d/1t01J8z_yDNNAS0Vu3lxspdh0yIB3yCTllMEje8MOn6g/edit?usp=drivesdk',
+'Diagnostic Centre Verification':'https://hrm.dghs.gov.bd/public/facility-registry',
+'Online links for verification of fertilizer License':'https://docs.google.com/spreadsheets/d/1t01J8z_yDNNAS0Vu3lxspdh0yIB3yCTllMEje8MOn6g/edit?usp=drivesdk',
+'Medical equipment verified price':'https://bmabazar.com/',
+'Hospital Service Management':'https://hrm.dghs.gov.bd/public/facility-registry'};
+const def=()=>({vehicles:{commercial:[['Ashok Leyland','8/8/2026'],['Eicher','8/9/2026'],['ISUZU','10/14/2026'],['Mahindra','8/9/2026'],['TATA','8/8/2026']].map(([n,d])=>({name:n,since:d,items:mkI(n)})),private:brands(['Honda','Toyota'],'10/26/2026')},
+machines:{cnc:brands(['Shapeformer'],'10/28/2026'),printing:brands(['Heidelberg'],'10/28/2026')},
+links:['Drug License Verification','Pesticide License Verification','Online Challan Verification','ECC','ECC (Beta)','IRC & ERC','BSTI','TIN Certificate','E-Return','Bajus Membership','Boiler License','DESCO Prepaid Meter','NESCO Prepaid Meter','Bond License','Fisheries & Livestock certificate','BRTA Link','Fertilizer License','Diagnostic Centre Verification','Online links for verification of fertilizer License','Medical equipment verified price','Hospital Service Management'].map(n=>({name:n,url:SEED[n]||''})),
+docs:['ESDD Toolkit','Consolidated Excel Appraisal Template','ESDD Eligibility Calculator','Environmental Conservation Rules 2023','Environmental Conservation Act 1995','ESRM 2022','Environmental Conservation Rules 1997','Products List that required BSTI Certificate'].map(n=>({name:n,url:DSEED[n]||''})),
+cfg:Object.fromEntries(Object.entries(CFG).map(([k,v])=>[k,v[0]]))});
+let S;try{S=JSON.parse((localStorage.getItem('analysthub')||localStorage.getItem('vericred')))}catch{}S=S||def();S.cfg={...def().cfg,...S.cfg};['cnc','printing'].forEach(t=>(S.machines[t]||[]).forEach(b=>{if(!b.items.length)b.items=mkM(b.name)}));S.vehicles.commercial.forEach(b=>{if(!b.items.length)b.items=mkI(b.name)});S.docs.forEach(l=>{if(!l.url&&DSEED[l.name])l.url=DSEED[l.name]});S.links.forEach(l=>{if((!l.url||l.url==='https://nbr.sblesheba.com/IncomeTax/Payment')&&SEED[l.name])l.url=SEED[l.name]});
+const save=()=>{try{localStorage.setItem('analysthub',JSON.stringify(S))}catch{}};
+const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2200)};
+function form(title,fields,cb,extra=''){const d=$('#dlg');d.innerHTML=`<form method="dialog"><h2>${E(title)}</h2><p></p>${fields.map((f,i)=>`<div class="f"><label>${E(f[1])}</label><input name="f${i}" type="${f[2]||'text'}" step="any" value="${E(f[3]??'')}" placeholder="${E(f[4]||'')}"></div>`).join('')}${extra}<div class="act"><button type="button" class="btn" onclick="dlg.close()">Cancel</button><button class="btn pri">Save</button></div></form>`;
+d.querySelector('form').onsubmit=e=>{const v=fields.map((_,i)=>e.target['f'+i].value.trim());cb(v);save();route()};d.showModal()}
+const MOD=[['vehicle','Vehicle Price','#/vehicle'],['calc','Sales Calculation Module','#/calc'],['machine','Machine Price','#/machine'],['verify','Verify Documents','#/verify'],['files','File Download','#/files']];
+const CAT={vehicle:{t:'Vehicle Price',st:S=>S.vehicles,tabs:[['commercial','Commercial Vehicle'],['private','Private Vehicle']],it:'Model',nm:'Model Name',pl:'Chassis Price',mw:'models'},machine:{t:'Machine Price',st:S=>S.machines,tabs:[['cnc','CNC Machine'],['printing','Printing Machine']],it:'Machine',nm:'Machine Name',pl:'Price',mw:'machines'}};
+const crumb=(...p)=>`<div class="crumb noprint"><a href="#/">Home</a> › ${p.map((x,i)=>i<p.length-1?`<a href="${x[1]}">${E(x[0])}</a> › `:`<b>${E(x[0])}</b>`).join('')}</div>`;
+function catalog(k,tab,bi){const c=CAT[k],tabs=c.tabs;tab=tabs.find(t=>t[0]==tab)?tab:tabs[0][0];const list=c.st(S)[tab],base=`#/${k}`;
+let h=crumb(...(bi!=null&&list[bi]?[[c.t,`${base}/${tab}`],[list[bi].name]]:[[c.t]]));
+if(bi!=null&&list[bi]){const b=list[bi],q=(window._q||'').toLowerCase(),a=`data-k="${k}" data-t="${tab}" data-i="${bi}"`;
+const rows=b.items.map((x,j)=>[x,j]).filter(([x])=>x.name.toLowerCase().includes(q));
+return h+`<div class="row" style="align-items:flex-start"><div><h1>${E(b.name)}</h1><p class="sub">${(c.tabs.find(t=>t[0]==tab)||[])[1]&&k=='machine'?c.tabs.find(t=>t[0]==tab)[1].replace('CNC Machine','CNC Machine'):c.t}</p></div><span class="muted">${b.items.length} ${k=='machine'?(b.items.length==1?'model':'models'):c.mw}</span></div><div class="bar"><input id="q" style="max-width:none;flex:1;min-width:200px" placeholder="Search by ${k=='machine'?'model':c.it.toLowerCase()} name…" value="${E(window._q||'')}"><button class="btn pri" data-a="addItem" ${a}>Add ${k=='machine'?'model':c.it.toLowerCase()}</button><button class="btn" data-a="editBrand" ${a}>Rename brand</button><button class="btn del" data-a="delBrand" ${a}>Delete brand</button></div>
+<div class="panel" style="overflow-x:auto">${rows.length&&k=='machine'?`<table><tr><th>#</th><th>Model Name</th><th>Country of Origin</th><th>Details</th></tr>${rows.map(([x,j])=>`<tr><td class="muted">${j+1}</td><td><b>${E(x.name)}</b></td><td><b>${E(x.country||'—')}</b></td><td><button class="btn sm" style="color:var(--pri);border-color:var(--pri2)" data-a="more" data-j="${j}">Show More</button></td></tr><tr class="mr" id="mr${j}"><td></td><td colspan="3"><div class="dg"><div><small>Price</small><b>${x.price?bdt(x.price):'Not recorded'}</b></div><div><small>Last verified</small><b>${fmtD(x.upd)||'—'}</b></div><div><small>Notes</small>${E(x.notes||'—')}</div></div><button class="btn sm" data-a="editItem" ${a} data-j="${j}">Edit</button> <button class="btn sm del" data-a="delItem" ${a} data-j="${j}">Delete</button></td></tr>`).join('')}<tr style="background:var(--bg)"><td colspan="2"><b>Total Models</b></td><td><b>${b.items.length}</b></td><td></td></tr></table>`:rows.length?`<table><tr><th>#</th><th>${c.nm}</th><th>${c.pl}</th><th>Last Verified</th><th></th></tr>${rows.map(([x,j],n)=>`<tr><td class="muted">${j+1}</td><td>${E(x.name)}</td><td><b>${bdt(x.price)}</b></td><td class="muted">${fmtD(x.upd)}</td><td class="r" style="white-space:nowrap"><button class="ic" data-a="editItem" ${a} data-j="${j}">Edit</button><button class="ic" data-a="delItem" ${a} data-j="${j}">Delete</button></td></tr>`).join('')}<tr style="background:var(--bg)"><td colspan="2">Total ${c.it}s</td><td><b>${b.items.length}</b></td><td colspan="2"></td></tr></table>`:`<div class="empty">No ${c.it.toLowerCase()} found. Add one to start tracking prices.</div>`}</div>`}
+return h+`<h1>${c.t}</h1><p class="sub">Select a category and brand to view details</p><div class="tabs">${tabs.map(t=>`<a class="tab ${t[0]==tab?'on':''}" href="${base}/${t[0]}">${t[1]}</a>`).join('')}<button class="btn pri" data-a="addBrand" data-k="${k}" data-t="${tab}">Add brand</button></div><div class="grid">${list.map((b,i)=>`<a class="card" href="${base}/${tab}/${i}"><div><b>${E(b.name)}</b><small>Since ${b.since}</small></div><span class="arr">→</span></a>`).join('')||'<div class="empty">No brands yet.</div>'}</div>`}
+const num=(id,l,ph,hint,req)=>`<div class="f"><label>${l}${req?' <i>*</i>':''}</label><input type="number" min="0" step="any" id="${id}" placeholder="${ph}">${hint?`<div class="hint">${hint}</div>`:''}</div>`;
+const sel=(id,l,o,req=1)=>`<div class="f"><label>${l}${req?' <i>*</i>':''}</label><select id="${id}"><option value="">— Select —</option>${o.map(x=>`<option>${x}</option>`).join('')}</select></div>`;
+const pdfBtn=()=>`<button class="btn sm noprint" id="pdf" data-a="pdf" disabled>Download PDF</button>`;
+const V=id=>+($('#'+id)?.value)||0;
+function detail(id,lines){return `<div class="det" id="${id}">${lines.map(l=>`<div><span>${l[0]}</span><b>${l[1]}</b></div>`).join('')}</div>`}
+function calc(tab){tab=['rice','flour','oil'].includes(tab)?tab:'rice';const T=[['rice','Rice Mill Sales Calculation'],['flour','Flour Mill Sales Calculation'],['oil','Oil Mill Sales Calculation']];
+let h=crumb(['Sales Calculation Module']) +`<h1>Sales Calculation Module</h1><p class="sub">Select a mill type below to view its sales calculation.</p><div class="tabs">${T.map(t=>`<a class="tab ${t[0]==tab?'on':''}" href="#/calc/${t[0]}">${t[1]}</a>`).join('')}</div>`;
+const c=S.cfg;
+if(tab=='rice'){const rows=[['dry','Number of Dryer Setup'],['cap','Capacity of Each Dryer (ton)'],['bat','No of Dryer Processed (Last 12 Months)'],['price',`Average Price of Rice (per kg) in Tk`],['bprice','Average Price of Broken Rice (per kg) in Tk'],['bill','Electricity Bill (Last 12 Months) in Tk']];
+return h+`<div class="two"><div class="panel" id="left"><div class="hd"><h2>Setup Parameters</h2></div><table class="setup">${rows.map(r=>`<tr><td>${r[1]}</td><td><input type="number" min="0" step="any" id="${r[0]}" placeholder="0"></td></tr>`).join('')}<tr><td>Boiler Fired by Husk <i style="color:var(--bad)">*</i></td><td><select id="husk"><option value="">— Select —</option><option>Yes</option><option>No</option></select></td></tr><tr><td>Rice Type <i style="color:var(--bad)">*</i></td><td><select id="rtype"><option value="">— Select —</option><option>Atap (raw)</option><option>Sheddo (parboiled)</option></select></td></tr><tr><td>Chatal Capacity in Mound</td><td><input type="number" min="0" step="any" id="chat" placeholder="0"></td></tr></table></div>
+<div><div class="row" style="margin-bottom:14px"><h2>Estimated Sales</h2>${pdfBtn()}</div><div id="out"></div></div></div>`}
+if(tab=='flour')return h+`<div class="two"><div class="panel" id="left"><div class="hd"><h2>Input Parameters</h2></div><div class="bd">${num('bill','Electricity Bill of Last 12 Months (Tk)','0.00','',1)}${sel('mix','Production Concentration',['Mostly atta','Mostly flour','Mixed'])}${num('atta','Atta Price Per KG (Tk)','Default: '+c.attaPrice,'Leave blank to use default of Tk '+c.attaPrice+'/kg.')}${num('flour','Flour Price Per KG (Tk)','Default: '+c.flourPrice,'Leave blank to use default of Tk '+c.flourPrice+'/kg.')}${num('bran','Wheat Bran Price Per KG (Tk)','Default: '+c.branPrice,'Leave blank to use default of Tk '+c.branPrice+'/kg.')}${num('husk','Wheat Husk Price Per KG (Tk)','Default: '+c.huskPrice,'Leave blank to use default of Tk '+c.huskPrice+'/kg.')}<button class="btn pri" style="width:100%" data-a="go">Calculate Sales</button></div></div><div class="panel"><div class="hd"><h2>Estimated Sales</h2>${pdfBtn()}</div><div class="bd" id="out"><div class="empty">Fill in the electricity bill and production concentration, then click "Calculate Sales".</div></div></div></div>`;
+return h+`<div class="two"><div class="panel" id="left"><div class="hd"><h2>Input Parameters</h2></div><div class="bd">${num('bill','Electricity Bill of Last 12 Months (Tk)','0.00','',1)}${num('oil','Oil Price Per Litre (Tk)','Default: '+c.oilPrice,'Leave blank to use the configured default of Tk '+c.oilPrice+'/litre.')}${num('cake','Cake Price Per KG (Tk)','Default: '+c.cakePrice,'Leave blank to use the configured default of Tk '+c.cakePrice+'/kg.')}<button class="btn pri" style="width:100%" data-a="go">Calculate Sales</button></div></div><div class="panel"><div class="hd"><h2>Estimated Sales</h2>${pdfBtn()}</div><div class="bd" id="out"><div class="empty">Enter the electricity bill and click "Calculate Sales" to see the estimate.</div></div></div></div>`}
+function runCalc(tab){const c=S.cfg,out=$('#out'),ok=()=>{$('#pdf').disabled=false};const pt=t=>`<div class="pt"><h2>${t} – ${today()}</h2></div>`;
+const kwh=V('bill')/c.tariff;
+if(tab=='oil'){if(!V('bill'))return toast('Enter the electricity bill first');const seed=kwh*c.seedKwh,oilL=seed*c.oilYield/c.oilKgL,cake=seed*c.cakeYield,op=V('oil')||c.oilPrice,cp=V('cake')||c.cakePrice,t=oilL*op+cake*cp;
+out.innerHTML=pt('Oil Mill')+`<div class="muted">Estimated yearly sales</div><div class="big">${tk(t)}</div>`+detail('d0',[['Electricity used',nm(kwh)+' kWh'],['Seed crushed',nm(seed)+' kg'],['Oil',nm(oilL)+' L × Tk '+op+' = '+tk(oilL*op)],['Cake',nm(cake)+' kg × Tk '+cp+' = '+tk(cake*cp)]]).replace('det','det open');ok()}
+if(tab=='flour'){const mx=$('#mix').value;if(!V('bill')||!mx)return toast('Fill the electricity bill and production concentration');const sp={'Mostly atta':[.70,.02],'Mostly flour':[.10,.62],'Mixed':[.40,.32]}[mx],w=kwh*c.wheatKwh,P=[['Atta',w*sp[0],V('atta')||c.attaPrice],['Flour',w*sp[1],V('flour')||c.flourPrice],['Wheat bran',w*.24,V('bran')||c.branPrice],['Wheat husk',w*.04,V('husk')||c.huskPrice]],t=P.reduce((a,p)=>a+p[1]*p[2],0);
+out.innerHTML=pt('Flour Mill')+`<div class="muted">Estimated yearly sales</div><div class="big">${tk(t)}</div>`+detail('d0',[['Electricity used',nm(kwh)+' kWh'],['Wheat milled',nm(w)+' kg'],...P.map(p=>[p[0],nm(p[1])+' kg × Tk '+p[2]+' = '+tk(p[1]*p[2])])]).replace('det','det open');ok()}}
+function riceCalc(){const op=[...document.querySelectorAll('.det.open')].map(x=>x.id);const c=S.cfg,rt=$('#rtype').value,hk=$('#husk').value,y=rt.startsWith('Atap')?c.yieldAtap:c.yieldSheddo,pr=V('price')||c.ricePrice,bp=V('bprice')||c.brokenPrice;
+const sell=p=>{const r=p*y,b=r*c.brokenShare;return{t:(r-b)*pr+b*bp,l:[['Paddy milled',nm(p)+' kg'],['Rice ('+nm(y*100)+'% yield)',nm(r-b)+' kg × Tk '+pr],['Broken rice',nm(b)+' kg × Tk '+bp]]}};
+const M=[['Method 1 — Based on Electricity Bill','Estimated Sales',V('bill')&&hk&&rt?sell(V('bill')/c.tariff*(hk=='Yes'?c.paddyHusk:c.paddyNoHusk)):0,'Fill Electricity Bill, Boiler Fired by Husk, and Rice Type to calculate. Avg prices are optional — assumed prices used when left blank.'],
+['Method 2 — Sales Estimation Based on Dryer','Sales with Dryer Capacity or Utilization',V('dry')&&V('cap')&&V('bat')&&rt?sell(V('dry')*V('cap')*1000*V('bat')):0,'Fill Number of Dryer Setup, Dryer Capacity, No of Dryer Processed, and Rice Type to calculate.'],
+['Method 3 — Sales Estimation of Chatal Mill','Estimated Sales (Chatal)',V('chat')&&rt?sell(V('chat')*40*c.chatalDays):0,'Fill Chatal Capacity in Mound and Rice Type to calculate (1 mound = 40 kg paddy).']];
+$('#out').innerHTML=M.map((m,i)=>`<div class="panel m"><div class="hd"><h2>${m[0]}</h2></div><div class="bd"><div class="row"><div><div class="muted">${m[1]}</div><div class="big">${tk(m[2]?m[2].t:0)}</div>${m[2]?'':`<div class="hint">${m[3]}</div>`}</div><button class="btn sm noprint" data-a="det" data-id="d${i}" ${m[2]?'':'disabled'}>Show Details</button></div>${m[2]?detail('d'+i,[...m[2].l,['Total',tk(m[2].t)]]):''}</div></div>`).join('');op.forEach(i=>$('#'+i)?.classList.add('open'));$('#pdf').disabled=!M.some(m=>m[2])}
+function lists(kind){const L=S[kind],v=kind=='links';
+const head=v?crumb(['Verify Documents'])+`<h1>Verify Documents</h1><p class="sub">Click a document name to open its verification page. Use ✎ to set or change a link.</p>`:crumb(['Documents'])+`<h1>Documents</h1><p class="sub">View or download available documents below.</p>`;
+const add=`<div class="bar"><button class="btn pri" data-a="addL" data-k="${kind}">${v?'Add verification link':'Add document'}</button></div>`;
+if(v)return head+add+`<div class="links">${L.map((x,i)=>`<div>${x.url?`<a href="${E(x.url)}" target="_blank" rel="noopener">${E(x.name)}</a>`:`<span class="n nolink" data-a="editL" data-k="links" data-i="${i}" title="No link yet – click to add">${E(x.name)} <small>(no link)</small></span>`}<span><button class="ic" data-a="editL" data-k="links" data-i="${i}" aria-label="Edit">✎</button><button class="ic" data-a="delL" data-k="links" data-i="${i}" aria-label="Delete">✕</button></span></div>`).join('')}</div>`;
+return head+add+`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr))">${L.map((x,i)=>`<div class="doc"><span class="no">${i+1}</span><span class="t">${x.url?`<a class="dl" href="${E(x.url)}" download title="Click to download">${E(x.name)}</a>`:E(x.name)}</span><a class="btn sm" ${x.url?`href="${E(x.url)}" target="_blank" rel="noopener"`:`data-a="editL" data-k="docs" data-i="${i}"`}>View</a><a class="btn sm pri" ${x.url?`href="${E(x.url)}" download`:`data-a="editL" data-k="docs" data-i="${i}"`}>Download</a><button class="ic" data-a="editL" data-k="docs" data-i="${i}" aria-label="Edit">✎</button><button class="ic" data-a="delL" data-k="docs" data-i="${i}" aria-label="Delete">✕</button></div>`).join('')}</div>`}
+function settings(){return crumb(['Calculation settings'])+`<h1>Calculation settings</h1><p class="sub">Assumptions behind the Sales Calculation Module. Adjust them to your portfolio experience — results update on the next calculation.</p><div class="panel"><div class="bd"><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">${Object.entries(CFG).map(([k,v])=>`<div class="f"><label>${v[1]}</label><input type="number" step="any" data-cfg="${k}" value="${S.cfg[k]}"></div>`).join('')}</div><button class="btn pri" data-a="saveCfg">Save settings</button> <button class="btn" data-a="resetCfg">Restore defaults</button></div></div>`}
+function home(){return `<h2 style="color:var(--mut);margin-bottom:14px">Available Modules</h2><div class="grid">${MOD.map(m=>`<a class="card" href="${m[2]}"><b>${m[1]}</b><span class="arr">→</span></a>`).join('')}</div>`}
+function route(){const p=location.hash.slice(2).split('/'),k=p[0];$('#nav').innerHTML=MOD.map(m=>`<a href="${m[2]}" class="${k==m[0]||(m[0]=='files'&&k=='files')?'on':''}">${m[1]}</a>`).join('');
+const a=$('#app');a.innerHTML=!k?home():CAT[k]?catalog(k,p[1],p[2]!=null&&p[2]!==''?+p[2]:null):k=='calc'?calc(p[1]):k=='verify'?lists('links'):k=='files'?lists('docs'):k=='settings'?settings():home();
+if(k=='calc'){const t=['rice','flour','oil'].includes(p[1])?p[1]:'rice';if(t=='rice'){a.querySelectorAll('input,select').forEach(i=>i.oninput=riceCalc);riceCalc()}window._tab=t}
+const q=$('#q');if(q)q.oninput=()=>{window._q=q.value;const s=q.selectionStart;route();const n=$('#q');n.focus();n.setSelectionRange(s,s)};
+if(!(k&&CAT[k]&&p[2]))window._q=''}
+const kb=d=>CAT[d.k].st(S)[d.t];
+const A={go:()=>runCalc(window._tab),pdf:()=>print(),det:d=>$('#'+d.id).classList.toggle('open'),
+addBrand:d=>form('Add brand',[['n','Brand name']],v=>v[0]&&kb(d).push({name:v[0],since:today(),items:[]})),
+editBrand:d=>form('Rename brand',[['n','Brand name','text',kb(d)[d.i].name]],v=>v[0]&&(kb(d)[d.i].name=v[0])),
+delBrand:d=>confirm('Delete this brand and all its prices?')&&(kb(d).splice(d.i,1),save(),location.hash=`#/${d.k}/${d.t}`),
+more:d=>{const row=$('#mr'+d.j),o=row.classList.toggle('open');document.querySelector(`[data-a=more][data-j="${d.j}"]`).textContent=o?'Show Less':'Show More'},addItem:d=>itemForm(d),editItem:d=>itemForm(d,kb(d)[d.i].items[d.j]),
+delItem:d=>confirm('Delete this entry?')&&(kb(d)[d.i].items.splice(d.j,1),save(),route()),
+addL:d=>linkForm(d.k),editL:d=>linkForm(d.k,+d.i),delL:d=>confirm('Remove this entry?')&&(S[d.k].splice(d.i,1),save(),route()),
+saveCfg:()=>{document.querySelectorAll('[data-cfg]').forEach(i=>S.cfg[i.dataset.cfg]=+i.value||0);save();toast('Settings saved')},
+resetCfg:()=>{S.cfg=def().cfg;save();route();toast('Defaults restored')},
+exp:()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='analysthub-backup.json';a.click()},
+imp:()=>$('#file').click(),reset:()=>confirm('Erase all data and restore the starter set?')&&(S=def(),save(),route())};
+function itemForm(d,x){const c=CAT[d.k];if(d.k=='machine')return form((x?'Edit ':'Add ')+'model',[['n','Model name','text',x?.name],['c','Country of origin','text',x?.country],['p','Price (BDT)','number',x?.price||''],['d','Last verified','date',/^\d{4}-/.test(x?.upd||'')?x.upd:iso()],['t','Notes','text',x?.notes]],v=>{if(!v[0])return;const o={name:v[0],country:v[1],price:+v[2]||0,upd:v[3]||iso(),notes:v[4]};const it=kb(d)[d.i].items;x?it[d.j]=o:it.push(o)});form((x?'Edit ':'Add ')+c.it.toLowerCase(),[['n',c.nm,'text',x?.name],['p',c.pl+' (BDT)','number',x?.price],['d','Last verified','date',/^\d{4}-/.test(x?.upd||'')?x.upd:iso()]],v=>{if(!v[0])return;const o={name:v[0],spec:'',price:+v[1]||0,upd:v[2]||iso()};const it=kb(d)[d.i].items;x?it[d.j]=o:it.push(o)})}
+function linkForm(k,i){const x=i!=null?S[k][i]:null;form(x?'Edit entry':'Add entry',[['n','Name','text',x?.name],['u','Link (https://…)','url',x?.url,'https://']],v=>{if(!v[0])return;const o={name:v[0],url:v[1]};x?S[k][i]=o:S[k].push(o)})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a]){if(b.tagName=='A'&&b.href)return;A[b.dataset.a](b.dataset);$('#menu').classList.remove('open')}else if(e.target.id=='avb')$('#menu').classList.toggle('open');else if(!e.target.closest('#menu'))$('#menu').classList.remove('open')});
+$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{S=JSON.parse(t);S.cfg={...def().cfg,...S.cfg};save();route();toast('Backup restored')}catch{toast('That file is not a valid backup')}})};
+addEventListener('hashchange',route);route();
+</script></body></html>
